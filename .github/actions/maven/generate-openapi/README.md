@@ -11,7 +11,7 @@ Viss ny openapi.json er forskjellig frå tidlegare, commit og push endringer til
 
 - _readerToken_: secrets.READER_TOKEN frå kallande workflow. Nødvendig for at maven install skal fungere.
 - _commitToken_: github token med tilgang til å committe til repoet. Nødvendig for at commit av oppdatert openapi.json skal fungere.
-- _openapiFilePath_: sti til generert json fil, relativt til rot av repoet. Konvensjon er at denne skal ende med "openapi.json", feks. "web/src/main/resources/openapi-ts-client/k9-sak.openapi.json". Standardverdi: "openapi.json"
+- _openapiFilePath_: sti til generert json fil, relativt til rot av repoet. Konvensjon er at denne skal ende med "openapi.json", feks. "web/src/main/resources/openapi-ts-client/k9-sak.openapi.json". Standardverdi: "web/src/main/resources/openapi-ts-client/openapi.json"
 
 ### Outputs
 

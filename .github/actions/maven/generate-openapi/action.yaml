@@ -10,7 +10,7 @@ inputs:
   openapiFilePath:
     description: What path to use for generated openapi.json file.
     required: true
-    default: openapi.json
+    default: web/src/main/resources/openapi-ts-client/openapi.json
   dontCommit:
     description: If true, do not commit the generated openapi.json file.
     required: false
@@ -56,12 +56,12 @@ runs:
         DESTINATION_BRANCH: ${{ github.head_ref || github.ref_name }}
       run: |
         # Use git to detect changes, only commit and push if there are changes
-        git add --force ${FILE_PATH}
+        git add --force "$FILE_PATH"
         git diff --quiet --staged || 
         (
         export MESSAGE="$(basename "$FILE_PATH") updated by build pipeline"
-        export SHA=$( git rev-parse $DESTINATION_BRANCH:$FILE_PATH )
-        gh api --method PUT /repos/:owner/:repo/contents/$FILE_PATH \
+        export SHA=$( git rev-parse "$DESTINATION_BRANCH:$FILE_PATH" )
+        gh api --method PUT "/repos/:owner/:repo/contents/$FILE_PATH" \
           --field message="$MESSAGE" \
           --field content=@<( base64 -i "${FILE_PATH}" ) \
           --field branch="$DESTINATION_BRANCH" \

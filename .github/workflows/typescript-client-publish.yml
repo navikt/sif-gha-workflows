@@ -9,7 +9,7 @@ on:
     outputs:
       hasChanged:
         description: "true viss generert klient er ulik noverande publisert klient."
-        value: ${{ jobs.build-publish-typescript-client.steps.compare-with-published.outputs.hasChanged }}
+        value: ${{ jobs.build-publish-typescript-client.outputs.hasChanged }}
 jobs:
   build-publish-typescript-client:
     name: Bygg og publiser openapi typescript klient
@@ -17,6 +17,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      hasChanged: ${{ steps.compare-with-published.outputs.hasChanged }}
     env:
       GENERATED_TS_PATH: /tmp/generated-typescript-client
     steps:
