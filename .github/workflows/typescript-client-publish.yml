@@ -22,14 +22,14 @@ jobs:
     env:
       GENERATED_TS_PATH: /tmp/generated-typescript-client
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: navikt/sif-gha-workflows/.github/actions/generate-typescript-client@main # ratchet:exclude
         name: Generer typescript klient
         id: generate-typescript
         with:
           openapiFilePath: ${{ inputs.openapiFilePath }}
         # Last opp generert typescript kode så prod-check-typescript-client kan bruke den
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         name: Last opp generert klient
         id: upload-typescript
         with:

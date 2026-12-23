@@ -19,7 +19,7 @@ jobs:
     env:
       GENERATED_TS_PATH: /tmp/generated-typescript-client
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: navikt/sif-gha-workflows/.github/actions/generate-typescript-client@main # ratchet:exclude
         name: Generer typescript klient
         id: generate-typescript
@@ -39,7 +39,7 @@ jobs:
         continue-on-error: true # Fortsett, denne sjekk er kun for å gje ein advarsel
       - if: "${{ steps.compat-check-master.outcome == 'failure' }}"
         name: Lag advarsel om kompileringsfeil
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
