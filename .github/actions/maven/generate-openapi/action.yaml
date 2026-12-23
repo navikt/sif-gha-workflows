@@ -42,7 +42,7 @@ runs:
       run: mvn -s settings.xml exec:java --projects web
     - name: Openapi version
       id: openapi-version
-      uses: navikt/sif-gha-workflows/.github/actions/openapi-version@openapi-next
+      uses: navikt/sif-gha-workflows/.github/actions/openapi-version@main # ratchet:exclude
       with:
         openapiFilePath: ${{ inputs.openapiFilePath }}
     # Commit and push any changes to openapi.json
@@ -59,7 +59,7 @@ runs:
         git add --force ${FILE_PATH}
         git diff --quiet --staged || 
         (
-        export MESSAGE="$FILE_NAME updated by build pipeline"
+        export MESSAGE="$(basename "$FILE_PATH") updated by build pipeline"
         export SHA=$( git rev-parse $DESTINATION_BRANCH:$FILE_PATH )
         gh api --method PUT /repos/:owner/:repo/contents/$FILE_PATH \
           --field message="$MESSAGE" \

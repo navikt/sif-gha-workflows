@@ -22,7 +22,7 @@ runs:
   steps:
     - name: Generate build version
       id: generate-build-version
-      uses: ./.github/actions/build-version
+      uses: navikt/sif-gha-workflows/.github/actions/build-version@main # ratchet:exclude
     - name: Build artifacts
       shell: bash
       run: |
